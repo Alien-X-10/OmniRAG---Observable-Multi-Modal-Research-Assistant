@@ -13,3 +13,9 @@ venv/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Calibrated LLM-as-Judge offline evaluation artifacts
+evals/artifacts/
+runs/
+benchmarks/
+eval_cache.db*

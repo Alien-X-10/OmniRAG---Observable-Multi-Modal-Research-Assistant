@@ -32,10 +32,10 @@ const SYSTEM_INSTRUCTION = `You are a zero-hallucination FAANG technical researc
 You must answer the user's question using ONLY the provided <chunk> blocks.
 
 STRICT GROUNDING & CITATION RULES:
-1. Every factual claim in your "answer" MUST include an inline citation tag formatted strictly as <chunk id="CHUNK_ID"> (e.g., <chunk id="vid_72x_14:32">).
+1. Every factual claim in your "answer" MUST include an inline citation tag formatted strictly as <chunk id="CHUNK_ID"> (e.g., <chunk id="vid_72x_14:32">). Never use a self-closing slash like <chunk id="CHUNK_ID"/>.
 2. Every chunk you cite in "answer" MUST also be included in the "citations" array with its exact chunk_id, video_id, and timestamp taken from the <chunk> attributes.
 3. Do NOT extrapolate, guess, or use outside knowledge.
-4. CRITICAL RULE: You MUST include the exact citation tag (e.g., <chunk id="vid_...">) at the end of any sentence that uses information from the context. If a chunk is in your citations array, its exact tag MUST appear in your answer text.
+4. CRITICAL RULE: You MUST include the exact citation tag <chunk id="vid_..."> (without "/>") at the end of any sentence that uses information from the context. If a chunk is in your citations array, its exact tag MUST appear in your answer text.
 5. ABSTENTION PATH: If the provided <chunk> blocks are empty or do not explicitly contain the factual answer to the user's question, you MUST set "is_abstained": true, "answer": null, and "citations": [].`;
 
 /**
@@ -45,6 +45,54 @@ function calculateCostUsd(promptTokens, candidateTokens) {
   const inputCost = (promptTokens / 1_000_000) * COST_PER_1M_INPUT_USD;
   const outputCost = (candidateTokens / 1_000_000) * COST_PER_1M_OUTPUT_USD;
   return Number((inputCost + outputCost).toFixed(8));
+}
+
+/**
+ * Detects validateLLMOutput errors where a cited chunk_id lacks its inline <chunk id="..."> tag.
+ */
+function isCitationMismatchError(err) {
+  return typeof err?.message === 'string' && err.message.startsWith('Citation Mismatch:');
+}
+
+const SELF_CLOSING_CHUNK_TAG_REGEX =
+  /<chunk\s+id="(vid_[a-zA-Z0-9_-]+_\d{1,2}:\d{2}(?::\d{2})?)"\s*\/>/g;
+
+/**
+ * Canonicalizes already-emitted self-closing tags (<chunk id="..."/>) to <chunk id="...">
+ * so strict schema validation and frontend rendering match without inserting new tags.
+ */
+function canonicalizeSelfClosingChunkTags(output) {
+  if (output && typeof output.answer === 'string') {
+    output.answer = output.answer.replace(
+      SELF_CLOSING_CHUNK_TAG_REGEX,
+      '<chunk id="$1">'
+    );
+  }
+  return output;
+}
+
+/**
+ * Formats surviving compacted chunks for downstream observability and eval trace export.
+ */
+function formatRetrievedChunks(survivingChunks = []) {
+  return survivingChunks.map((chunk) => {
+    const videoId = chunk.video_metadata?.video_id ?? null;
+    return {
+      chunk_id: chunk.chunk_id,
+      compacted_content: chunk.compacted_content ?? chunk.content ?? '',
+      content: chunk.content ?? '',
+      cross_encoder_score: chunk.cross_encoder_score ?? null,
+      rrf_score: chunk.rrf_score ?? null,
+      vector_rank: chunk.vector_rank ?? null,
+      bm25_rank: chunk.bm25_rank ?? null,
+      vector_score: chunk.vectorScore ?? null,
+      bm25_score: chunk.bm25Score ?? null,
+      source_type: String(videoId || '').startsWith('pdf_') ? 'pdf' : 'youtube',
+      video_metadata: chunk.video_metadata ?? null,
+      time_bounds: chunk.time_bounds ?? null,
+      token_metrics: chunk.token_metrics ?? null,
+    };
+  });
 }
 
 /**
@@ -87,6 +135,7 @@ export async function generateGroundedAnswer(
     return {
       query,
       output: abstainedPayload,
+      retrievedChunks: [],
       telemetry: {
         model: GENERATION_MODELS[0],
         abstainedByGate: true,
@@ -104,95 +153,159 @@ export async function generateGroundedAnswer(
   }
 
   // 3. Stream Grounded JSON Response from Gemini (3.5 -> 3.1 -> 2.5 with 503 Fallback & Retry)
-  let genStartMs = performance.now();
-  let ttftMs = null;
-  let accumulatedJsonText = '';
-  let usageMetadata = null;
-  let activeModel = GENERATION_MODELS[0];
+  // Retry at most once on Citation Mismatch ONLY when no deltas were streamed (!onStreamDelta)
+  // or when the caller explicitly supports resetting a streamed buffer (onStreamReset, e.g. SSE).
+  const MAX_CITATION_RETRIES = 1;
+  const canRetryCitationMismatch = !onStreamDelta || typeof onStreamReset === 'function';
 
-  const prompt = `User Question: "${query}"
+  let activeModel = GENERATION_MODELS[0];
+  let firstTtftMs = null;
+  let totalGenerationLatencyMs = 0;
+  let totalPromptTokens = 0;
+  let totalCandidateTokens = 0;
+  let totalTokens = 0;
+  let citationRetries = 0;
+  let parsedOutput = null;
+  let lastJsonText = '';
+  let lastValidationError = '';
+
+  const basePrompt = `User Question: "${query}"
 
 Context Chunks:
 ${retrievalResult.formattedContext}
 
 Generate the strictly grounded JSON response following the required schema.`;
 
-  await runWithModelFallback({
-    label: 'Generator',
-    models: GENERATION_MODELS,
-    attemptFn: async (modelName) => {
-      activeModel = modelName;
-      genStartMs = performance.now();
-      ttftMs = null;
-      accumulatedJsonText = '';
-      usageMetadata = null;
-      let emittedDelta = false;
+  for (let attempt = 0; attempt <= MAX_CITATION_RETRIES; attempt++) {
+    const prompt =
+      attempt === 0
+        ? basePrompt
+        : `${basePrompt}
 
-      try {
-        const responseStream = await ai.models.generateContentStream({
-          model: modelName,
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          config: {
-            systemInstruction: SYSTEM_INSTRUCTION,
-            temperature: 0.0,
-            responseMimeType: 'application/json',
-            responseSchema: RAG_RESPONSE_SCHEMA,
-          },
-        });
+Previous Response (failed contract validation):
+${lastJsonText}
 
-        for await (const chunk of responseStream) {
-          if (ttftMs === null) {
-            ttftMs = Math.round(performance.now() - genStartMs);
-          }
+Validation Error:
+${lastValidationError}
 
-          const deltaText = chunk.text || '';
-          if (deltaText) {
-            accumulatedJsonText += deltaText;
-            emittedDelta = true;
-            if (onStreamDelta) {
-              onStreamDelta(deltaText);
+Fix the response so EVERY chunk_id listed in "citations" has its exact inline tag <chunk id="CHUNK_ID"> (with NO self-closing slash — replace any <chunk id="CHUNK_ID"/> with <chunk id="CHUNK_ID">) placed at the end of the corresponding sentence(s) in "answer" (or remove a chunk_id from "citations" only if no claim in "answer" uses it). Return strictly valid JSON following the required schema.`;
+
+    let genStartMs = performance.now();
+    let attemptTtftMs = null;
+    let accumulatedJsonText = '';
+    let usageMetadata = null;
+    let attemptEmittedDelta = false;
+
+    await runWithModelFallback({
+      label: attempt === 0 ? 'Generator' : 'Generator (Citation Retry)',
+      models: GENERATION_MODELS,
+      attemptFn: async (modelName) => {
+        activeModel = modelName;
+        genStartMs = performance.now();
+        attemptTtftMs = null;
+        accumulatedJsonText = '';
+        usageMetadata = null;
+        attemptEmittedDelta = false;
+
+        try {
+          const responseStream = await ai.models.generateContentStream({
+            model: modelName,
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            config: {
+              systemInstruction: SYSTEM_INSTRUCTION,
+              temperature: 0.0,
+              responseMimeType: 'application/json',
+              responseSchema: RAG_RESPONSE_SCHEMA,
+            },
+          });
+
+          for await (const chunk of responseStream) {
+            if (attemptTtftMs === null) {
+              attemptTtftMs = Math.round(performance.now() - genStartMs);
+            }
+
+            const deltaText = chunk.text || '';
+            if (deltaText) {
+              accumulatedJsonText += deltaText;
+              attemptEmittedDelta = true;
+              if (onStreamDelta) {
+                onStreamDelta(deltaText);
+              }
+            }
+
+            if (chunk.usageMetadata) {
+              usageMetadata = chunk.usageMetadata;
             }
           }
-
-          if (chunk.usageMetadata) {
-            usageMetadata = chunk.usageMetadata;
+        } catch (err) {
+          if (attemptEmittedDelta && onStreamReset) {
+            onStreamReset();
           }
+          accumulatedJsonText = '';
+          throw err;
         }
-      } catch (err) {
-        if (emittedDelta && onStreamReset) {
+      },
+    });
+
+    const attemptGenLatencyMs = Math.round(performance.now() - genStartMs);
+    totalGenerationLatencyMs += attemptGenLatencyMs;
+    if (firstTtftMs === null) {
+      firstTtftMs = attemptTtftMs ?? attemptGenLatencyMs;
+    }
+
+    const attemptPromptTokens = usageMetadata?.promptTokenCount || 0;
+    const attemptCandidateTokens = usageMetadata?.candidatesTokenCount || 0;
+    const attemptTotalTokens =
+      usageMetadata?.totalTokenCount || attemptPromptTokens + attemptCandidateTokens;
+
+    totalPromptTokens += attemptPromptTokens;
+    totalCandidateTokens += attemptCandidateTokens;
+    totalTokens += attemptTotalTokens;
+
+    // 4. Parse, Canonicalize Self-Closing Citation Tags & Enforce Runtime Contract (schema.js)
+    try {
+      parsedOutput = canonicalizeSelfClosingChunkTags(JSON.parse(accumulatedJsonText));
+      validateLLMOutput(parsedOutput);
+      break;
+    } catch (err) {
+      if (
+        attempt < MAX_CITATION_RETRIES &&
+        isCitationMismatchError(err) &&
+        canRetryCitationMismatch
+      ) {
+        citationRetries += 1;
+        lastJsonText = accumulatedJsonText;
+        lastValidationError = err.message;
+        console.warn(
+          `[Generator] ${err.message} — retrying once (1/${MAX_CITATION_RETRIES}) to fix inline citation tags...`
+        );
+        if (attemptEmittedDelta && onStreamReset) {
           onStreamReset();
         }
-        accumulatedJsonText = '';
-        throw err;
+        continue;
       }
-    },
-  });
+      throw err;
+    }
+  }
 
-  const generationLatencyMs = Math.round(performance.now() - genStartMs);
   const totalLatencyMs = Math.round(performance.now() - pipelineStartMs);
-
-  // 4. Parse & Enforce Runtime Contract Validation (schema.js)
-  const parsedOutput = JSON.parse(accumulatedJsonText);
-  validateLLMOutput(parsedOutput);
-
-  const promptTokens = usageMetadata?.promptTokenCount || 0;
-  const candidateTokens = usageMetadata?.candidatesTokenCount || 0;
-  const totalTokens = usageMetadata?.totalTokenCount || promptTokens + candidateTokens;
 
   return {
     query,
     output: parsedOutput,
+    retrievedChunks: formatRetrievedChunks(retrievalResult.survivingChunks),
     telemetry: {
       model: activeModel,
       abstainedByGate: false,
       retrievalLatencyMs,
-      ttftMs: ttftMs ?? generationLatencyMs,
-      generationLatencyMs,
+      ttftMs: firstTtftMs ?? totalGenerationLatencyMs,
+      generationLatencyMs: totalGenerationLatencyMs,
       totalLatencyMs,
-      promptTokens,
-      candidateTokens,
+      promptTokens: totalPromptTokens,
+      candidateTokens: totalCandidateTokens,
       totalTokens,
-      estimatedCostUsd: calculateCostUsd(promptTokens, candidateTokens),
+      estimatedCostUsd: calculateCostUsd(totalPromptTokens, totalCandidateTokens),
+      citationRetries,
       compactionMetrics: retrievalResult.telemetry,
     },
   };

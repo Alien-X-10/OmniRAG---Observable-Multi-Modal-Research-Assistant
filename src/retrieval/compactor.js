@@ -40,6 +40,20 @@ function estimateTokens(text) {
 }
 
 /**
+ * Escapes text for safe inclusion inside an XML attribute value.
+ */
+function escapeXmlAttr(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
  * 1. Dynamic Context Compactor
  * Strips conversational filler words and redundant clauses from YouTube lecture transcripts
  * while preserving technical nouns, numbers, and algorithmic terms.
@@ -81,6 +95,9 @@ export async function crossEncodeRerank(query, candidateChunks) {
 
   const promptPayload = candidateChunks.map((c) => ({
     chunk_id: c.chunk_id,
+    title: escapeXmlAttr(
+      String(c.video_metadata?.title || '').trim() || 'Untitled Source'
+    ),
     content: c.content,
   }));
 
@@ -176,10 +193,12 @@ export async function retrieveAndCompact(query, topK = 5, userId = null) {
   });
 
   const formattedContext = compactedChunks
-    .map(
-      (c) =>
-        `<chunk id="${c.chunk_id}" video_id="${c.video_metadata.video_id}" timestamp="${c.time_bounds.display_timestamp}">\n${c.compacted_content}\n</chunk>`
-    )
+    .map((c) => {
+      const title = escapeXmlAttr(
+        String(c.video_metadata?.title || '').trim() || 'Untitled Source'
+      );
+      return `<chunk id="${c.chunk_id}" video_id="${c.video_metadata.video_id}" title="${title}" timestamp="${c.time_bounds.display_timestamp}">\n${c.compacted_content}\n</chunk>`;
+    })
     .join('\n\n');
 
   return {

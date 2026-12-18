@@ -1,0 +1,605 @@
+[
+  {
+    "query_id": "cal_001",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "72x",
+    "expected_abstain": false,
+    "expected_citations": ["vid_72x_14:32"],
+    "question": "How does adding jitter prevent the thundering herd problem during service retries, and when should a local circuit breaker trip open?"
+  },
+  {
+    "query_id": "cal_002",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "03oyNQwypQs",
+    "expected_abstain": false,
+    "question": "What are the engine displacement, horsepower, torque, 0-to-60 mph time, and Burmester speaker count of the 2027 Mercedes-Maybach S680?"
+  },
+  {
+    "query_id": "cal_003",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "2Ubb4-F32Q0",
+    "expected_abstain": false,
+    "question": "What milestone steering feature did Mercedes-Benz introduce on the upgraded 2027 EQS Sedan, and how does its cloud-based damping system work?"
+  },
+  {
+    "query_id": "cal_004",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "p3I-ya6sJ3E",
+    "expected_abstain": false,
+    "question": "What wheel size, tire dimensions, and luggage compartment capacity with third-row seats folded down are shown for the 2026 Mercedes-Benz EQS SUV AMG Line?"
+  },
+  {
+    "query_id": "cal_005",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "fg4jzlqBwps",
+    "expected_abstain": false,
+    "question": "What ex-showroom price in India is cited for the Mercedes E450, and how does its glass construction improve cabin sound insulation?"
+  },
+  {
+    "query_id": "cal_006",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "1kPrIwngW3E",
+    "expected_abstain": false,
+    "question": "How did Japan's 0.1% bullet train loan interest rate and government-guarantee condition compare to China's loan terms for Indonesia's Whoosh high-speed rail?"
+  },
+  {
+    "query_id": "cal_007",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "6eQfKsWRAT0",
+    "expected_abstain": false,
+    "question": "Which organizations design and build the Virupaksha AESA radar for the Su-30MKI upgrade, and what antenna size and GaN transmit-receive module count does it feature?"
+  },
+  {
+    "query_id": "cal_008",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "Gzi4-Oe39nY",
+    "expected_abstain": false,
+    "question": "Which engine is planned for the Tejas Mk2 compared to Mk1/Mk1A, what delay would switching engines cause, and what is India's backup Plan B?"
+  },
+  {
+    "query_id": "cal_009",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "Jx6WKIko5NM",
+    "expected_abstain": false,
+    "question": "How does a rotary detonation engine compress fuel differently from conventional subsonic flame engines, and what thrust level did D Propulse test in Hyderabad?"
+  },
+  {
+    "query_id": "cal_010",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "obnAWPAUWH0",
+    "expected_abstain": false,
+    "question": "In India's March 27, 2019 ASAT test against Microsat-R, how did the warhead-free interceptor track and steer toward the 28,000 km/h satellite?"
+  },
+  {
+    "query_id": "cal_011",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "qYatSeHqdQ4",
+    "expected_abstain": false,
+    "question": "What caused India's indigenous cryogenic upper stage on GSLV D3 to fail on April 15, 2010 shortly after ignition?"
+  },
+  {
+    "query_id": "cal_012",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "VdSj9vuy7io",
+    "expected_abstain": false,
+    "question": "What did Pakistan's own Hamoodur Rahman Commission conclude about the December 3, 1971 airbase strikes?"
+  },
+  {
+    "query_id": "cal_013",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "s36dgJyRGbI",
+    "expected_abstain": false,
+    "question": "How did astronomers estimate the invisible companion's mass in Cygnus X-1, and when did LIGO first detect gravitational waves from merging black holes?"
+  },
+  {
+    "query_id": "cal_014",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "Hxk8pTWURNw",
+    "expected_abstain": false,
+    "question": "What are JWST's 'little red dots' or quasi-stars, how thick is their surrounding gas envelope compared to Solar System orbits, and when did they vanish?"
+  },
+  {
+    "query_id": "cal_015",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "klTvEwg3oJ4",
+    "expected_abstain": false,
+    "question": "How do vector databases extend general-purpose LLMs with long-term memory, and what does a vector similarity query return?"
+  },
+  {
+    "query_id": "cal_016",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "7xTGNNLPyMI",
+    "expected_abstain": false,
+    "question": "How large is HuggingFace's FineWeb dataset in disk space and tokens, and how many token symbols does GPT-4's BPE vocabulary use?"
+  },
+  {
+    "query_id": "cal_017",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "zjkBMFhNj_g",
+    "expected_abstain": false,
+    "question": "What two files represent a large language model like Llama 2 70B, and what operating-system components correspond to the LLM and its context window?"
+  },
+  {
+    "query_id": "cal_018",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "t3YJ5hKiMQ0",
+    "expected_abstain": false,
+    "question": "Why is BatchNorm1d described as a bug-prone layer in WaveNet/makemore training, and how do its running statistics behave outside backpropagation?"
+  },
+  {
+    "query_id": "cal_019",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "aircAruvnKk",
+    "expected_abstain": false,
+    "question": "How many neurons are in the input, hidden, and output layers of the 28x28 handwritten digit neural network, and what does the sigmoid function do to weighted sums?"
+  },
+  {
+    "query_id": "cal_020",
+    "category": "single_source_fact",
+    "source_type": "youtube",
+    "expected_source_id": "Ilg3gGewQ5U",
+    "expected_abstain": false,
+    "question": "Why is mini-batch gradient descent preferred over computing the true gradient across every MNIST training example on each step?"
+  },
+  {
+    "query_id": "cal_021",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_raft01",
+    "expected_abstain": false,
+    "expected_citations": ["vid_pdf_raft01_00:01"],
+    "question": "According to the Raft lecture slides, what three sub-problems does Raft separate consensus into, and what election timeout range prevents split votes?"
+  },
+  {
+    "query_id": "cal_022",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_raft01",
+    "expected_abstain": false,
+    "expected_citations": ["vid_pdf_raft01_00:02"],
+    "question": "How does a Raft Leader replicate and commit a client log entry across Followers?"
+  },
+  {
+    "query_id": "cal_023",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_11175978",
+    "expected_abstain": false,
+    "question": "In DBMS concurrency control, how do Basic 2PL, Strict 2PL, and Rigorous 2PL differ in when they release shared and exclusive locks?"
+  },
+  {
+    "query_id": "cal_024",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_11175978",
+    "expected_abstain": false,
+    "question": "How does BCNF tighten 3NF, and why is 3NF sometimes chosen over BCNF when decomposing relations?"
+  },
+  {
+    "query_id": "cal_025",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_11175978",
+    "expected_abstain": false,
+    "question": "What are the states in a database transaction's lifecycle, and which two states are terminal?"
+  },
+  {
+    "query_id": "cal_026",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_11175978",
+    "expected_abstain": false,
+    "question": "What are Armstrong's three axioms for functional dependencies, and how does attribute closure X+ determine whether X is a super key?"
+  },
+  {
+    "query_id": "cal_027",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_11175978",
+    "expected_abstain": false,
+    "question": "How does a precedence graph test conflict-serializability, and how does conflict-serializability compare to view serializability?"
+  },
+  {
+    "query_id": "cal_028",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_11175978",
+    "expected_abstain": false,
+    "question": "Which concurrency anomalies are allowed under Read Committed vs Repeatable Read vs Serializable, and how many clustered vs non-clustered indexes can one table have?"
+  },
+  {
+    "query_id": "cal_029",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_98b61381",
+    "expected_abstain": false,
+    "question": "In the 60-minute AI-assisted coding interview timeline, what are the allocated times and core objectives of the Read & Deconstruct and Modular Build phases?"
+  },
+  {
+    "query_id": "cal_030",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_98b61381",
+    "expected_abstain": false,
+    "question": "In Scenario A (the Stripe-style Multi-Part DSL Rules Engine), what Python standard library must parse_rule_condition use and what external dependencies are forbidden?"
+  },
+  {
+    "query_id": "cal_031",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_98b61381",
+    "expected_abstain": false,
+    "question": "In Scenario B's sliding-window log aggregator debugging prompt, which method throws IndexError on line 74 and which Python synchronization primitive is requested for the patch?"
+  },
+  {
+    "query_id": "cal_032",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_5b691ec4",
+    "expected_abstain": false,
+    "question": "Why does ChatGPT often fail to count the 10 letters in the word 'strawberry' according to the GenAI lecture notes?"
+  },
+  {
+    "query_id": "cal_033",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_5b691ec4",
+    "expected_abstain": false,
+    "question": "What are the six common myths about LLMs listed in Lecture 01, and why do LLMs get multi-digit multiplication like 8437x6829 wrong?"
+  },
+  {
+    "query_id": "cal_034",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_5b691ec4",
+    "expected_abstain": false,
+    "question": "What concrete enterprise impacts are cited in the GenAI notes for Intercom customer support and Notion AI documentation?"
+  },
+  {
+    "query_id": "cal_035",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_21698671",
+    "expected_abstain": false,
+    "question": "What node sequence and 3-layer encryption/decryption path does the Tor Anonymity Network diagram show from Client (10) to Server (50)?"
+  },
+  {
+    "query_id": "cal_036",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_21698671",
+    "expected_abstain": false,
+    "question": "In the /25 subnetting example for 194.268.9.0 /24, how many total addresses exist, and what are the host counts and broadcast addresses for Network 1 and Network 2?"
+  },
+  {
+    "query_id": "cal_037",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_9e3f1ebe",
+    "expected_abstain": false,
+    "question": "In the Provisional CA4 Even Semester 2025-26 exam routine, what are the dates, UPIDs, slots, and times for UG 001 CSE Sem 2 papers BSM201 and ESCS201?"
+  },
+  {
+    "query_id": "cal_038",
+    "category": "pdf_dense_table",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_d5855a87",
+    "expected_abstain": false,
+    "question": "What are the four failure modes of a single riveted lap joint, and why do pitch and edge distance matter in its design?"
+  },
+  {
+    "query_id": "cal_039",
+    "category": "multi_source_synthesis",
+    "source_type": "multi",
+    "expected_source_id": "Ilg3gGewQ5U, tIeHLnjs5U8",
+    "expected_abstain": false,
+    "question": "How does the intuitive 'list of nudges' view of backpropagation map to the three chain-rule partial derivatives of cost C with respect to weight w(L)?"
+  },
+  {
+    "query_id": "cal_040",
+    "category": "multi_source_synthesis",
+    "source_type": "multi",
+    "expected_source_id": "S5AGN9XfPK4, aircAruvnKk",
+    "expected_abstain": false,
+    "question": "What roles do weights, biases, and the sigmoid activation function play during forward propagation before backpropagation computes gradient updates?"
+  },
+  {
+    "query_id": "cal_041",
+    "category": "multi_source_synthesis",
+    "source_type": "multi",
+    "expected_source_id": "7xTGNNLPyMI, pdf_5b691ec4",
+    "expected_abstain": false,
+    "question": "Combining the LLM Deep Dive lecture and the GenAI PDF notes, explain why subword tokenization affects whitespace handling ('hello world') and character-level tasks like counting letters."
+  },
+  {
+    "query_id": "cal_042",
+    "category": "multi_source_synthesis",
+    "source_type": "multi",
+    "expected_source_id": "7xTGNNLPyMI, zjkBMFhNj_g",
+    "expected_abstain": false,
+    "question": "How do the pre-training base model ('internet document simulator') and the post-training assistant stage differ in training datasets while keeping the next-token prediction objective identical?"
+  },
+  {
+    "query_id": "cal_043",
+    "category": "multi_source_synthesis",
+    "source_type": "multi",
+    "expected_source_id": "03oyNQwypQs, 2Ubb4-F32Q0, p3I-ya6sJ3E",
+    "expected_abstain": false,
+    "question": "Compare the infotainment and rear-passenger technology across the 2027 Maybach S680, 2027 EQS Sedan, and 2026 EQS SUV AMG Line."
+  },
+  {
+    "query_id": "cal_044",
+    "category": "multi_source_synthesis",
+    "source_type": "multi",
+    "expected_source_id": "s36dgJyRGbI, Hxk8pTWURNw",
+    "expected_abstain": false,
+    "question": "Contrast how astronomers inferred stellar-mass black holes like Cygnus X-1 from orbital motion with how JWST's 'little red dots' are explained by quasi-stars."
+  },
+  {
+    "query_id": "cal_045",
+    "category": "multi_source_synthesis",
+    "source_type": "multi",
+    "expected_source_id": "6eQfKsWRAT0, Gzi4-Oe39nY",
+    "expected_abstain": false,
+    "question": "Compare the radar semiconductor transition across Tejas Mk1A/Mk2 and Virupaksha (GaAs vs GaN) with the engine supply-chain constraint affecting Tejas Mk2 (F404 vs F414)."
+  },
+  {
+    "query_id": "cal_046",
+    "category": "multi_source_synthesis",
+    "source_type": "multi",
+    "expected_source_id": "qYatSeHqdQ4, obnAWPAUWH0",
+    "expected_abstain": false,
+    "question": "How did India's trajectory from the 1992 MTCR sanctions over cryogenic engines to 2016 MTCR membership compare with the secretive 2016-2019 Microsat-R ASAT program?"
+  },
+  {
+    "query_id": "cal_047",
+    "category": "multi_source_synthesis",
+    "source_type": "multi",
+    "expected_source_id": "pdf_11175978, pdf_raft01",
+    "expected_abstain": false,
+    "question": "Contrast how single-node DBMS transactions guarantee Durability under ACID with how Raft commits replicated state-machine entries across a distributed cluster."
+  },
+  {
+    "query_id": "cal_048",
+    "category": "multi_source_synthesis",
+    "source_type": "multi",
+    "expected_source_id": "klTvEwg3oJ4, zjkBMFhNj_g",
+    "expected_abstain": false,
+    "question": "Compare how vector databases store and query external context for LLMs against the operating-system RAM analogy for an LLM's context window."
+  },
+  {
+    "query_id": "cal_049",
+    "category": "distractor_prone",
+    "source_type": "youtube",
+    "expected_source_id": "2Ubb4-F32Q0",
+    "expected_abstain": false,
+    "question": "Which two external AI assistants are integrated into the upgraded 2027 Mercedes EQS Sedan's MBUX system, and how many apps are available?"
+  },
+  {
+    "query_id": "cal_050",
+    "category": "distractor_prone",
+    "source_type": "youtube",
+    "expected_source_id": "p3I-ya6sJ3E",
+    "expected_abstain": false,
+    "question": "In the 2026 Mercedes-Benz EQS SUV AMG Line, what ports are located in the hidden compartment of the rear center console, and which rows can the MBUX Rear Tablet control climate for?"
+  },
+  {
+    "query_id": "cal_051",
+    "category": "distractor_prone",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_9e3f1ebe",
+    "expected_abstain": false,
+    "question": "In the CA4 exam routine, what are the paper names, UPIDs, and exam dates for UG 019 Bachelor of Pharmacy Sem 2 courses PT215, PT213, PT214, and PT216?"
+  },
+  {
+    "query_id": "cal_052",
+    "category": "distractor_prone",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_9e3f1ebe",
+    "expected_abstain": false,
+    "question": "For UG 411 B.Sc. in Genetics Sem 4 in the CA4 exam routine, what slot and time are AECC401A and AECC401B scheduled in compared to BMGN 4101?"
+  },
+  {
+    "query_id": "cal_053",
+    "category": "distractor_prone",
+    "source_type": "youtube",
+    "expected_source_id": "1kPrIwngW3E",
+    "expected_abstain": false,
+    "question": "By how much did Indonesia's Whoosh bullet train exceed its budget, when did it open compared to plan, and what costs had China's cheaper bid omitted?"
+  },
+  {
+    "query_id": "cal_054",
+    "category": "distractor_prone",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_11175978",
+    "expected_abstain": false,
+    "question": "When should you intentionally denormalize a relational schema, and what write-path cost does denormalization introduce?"
+  },
+  {
+    "query_id": "cal_055",
+    "category": "distractor_prone",
+    "source_type": "youtube",
+    "expected_source_id": "tIeHLnjs5U8",
+    "expected_abstain": false,
+    "question": "In multi-neuron backpropagation calculus, how do you compute sensitivity when a neuron in layer L-1 influences multiple neurons a(L)_0 and a(L)_1 in layer L?"
+  },
+  {
+    "query_id": "cal_056",
+    "category": "distractor_prone",
+    "source_type": "youtube",
+    "expected_source_id": "t3YJ5hKiMQ0",
+    "expected_abstain": false,
+    "question": "How does the WaveNet implementation reshape the character embedding tensor from shape (4, 80) into (4, 4, 20) using even and odd indexing?"
+  },
+  {
+    "query_id": "cal_057",
+    "category": "distractor_prone",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_98b61381",
+    "expected_abstain": false,
+    "question": "What are the Three Terminal Traps described in the 2026 AI-Assisted Coding Interview guide, and what four-step blueprint does it recommend instead?"
+  },
+  {
+    "query_id": "cal_058",
+    "category": "borderline_citation_trap",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_11175978",
+    "expected_abstain": false,
+    "question": "Why does Basic Two-Phase Locking guarantee deadlock-freedom as well as conflict-serializability in database transactions?"
+  },
+  {
+    "query_id": "cal_059",
+    "category": "borderline_citation_trap",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_21698671",
+    "expected_abstain": false,
+    "question": "According to the Dark Web & Internet Working slides, what exact IPv4 total address count and Delhi IP network IDs are shown across the routing pages?"
+  },
+  {
+    "query_id": "cal_060",
+    "category": "borderline_citation_trap",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_9e3f1ebe",
+    "expected_abstain": false,
+    "question": "List every paper code, paper name, UPID, date, slot, and exact time for UG 054 Civil and Environmental Engineering Sem 4 in the CA4 routine."
+  },
+  {
+    "query_id": "cal_061",
+    "category": "borderline_citation_trap",
+    "source_type": "youtube",
+    "expected_source_id": "x1Tp112Z5Yk",
+    "expected_abstain": false,
+    "question": "In the MBBS 2024-25 Toppers podcast, which books and video resources did the students mention for Genetics, Anatomy diagrams, and Biochemistry, and how did they handle study backlogs?"
+  },
+  {
+    "query_id": "cal_062",
+    "category": "borderline_citation_trap",
+    "source_type": "youtube",
+    "expected_source_id": "5osMJ0uLXhA",
+    "expected_abstain": false,
+    "question": "On the Kolkata to Siliguri night road trip, what car items did the speaker realize at Kapamor were left behind, how was the Baharampur bypass road condition, and where did they stop after crossing the toll?"
+  },
+  {
+    "query_id": "cal_063",
+    "category": "borderline_citation_trap",
+    "source_type": "youtube",
+    "expected_source_id": "Jx6WKIko5NM",
+    "expected_abstain": false,
+    "question": "Compare the specific numbers reported for rotary detonation engine thrust gains, turbofan exhaust speed, Japan's 2021 flight duration, and D Propulse's TRL rating."
+  },
+  {
+    "query_id": "cal_064",
+    "category": "borderline_citation_trap",
+    "source_type": "youtube",
+    "expected_source_id": "7xTGNNLPyMI",
+    "expected_abstain": false,
+    "question": "How does Karpathy explain UTF-8 bit grouping vs byte-pair encoding for GPT-4's 100,277-token vocabulary, and what learning-rate schedule did he specify for FineWeb pre-training?"
+  },
+  {
+    "query_id": "cal_065",
+    "category": "borderline_citation_trap",
+    "source_type": "pdf",
+    "expected_source_id": "pdf_98b61381",
+    "expected_abstain": false,
+    "question": "Explain why the 2026 AI interview guide recommends Python over compiled stacks, and state the exact percentage weight Meta and Stripe assign to prompt history."
+  },
+  {
+    "query_id": "cal_066",
+    "category": "adversarial_abstention",
+    "source_type": "none",
+    "expected_source_id": null,
+    "expected_abstain": true,
+    "question": "What database engine did the speaker recommend for storing biometric fingerprint data?"
+  },
+  {
+    "query_id": "cal_067",
+    "category": "adversarial_abstention",
+    "source_type": "none",
+    "expected_source_id": null,
+    "expected_abstain": true,
+    "question": "What exact DynamoDB partition key name and type does Terraform require for remote S3 state locking?"
+  },
+  {
+    "query_id": "cal_068",
+    "category": "adversarial_abstention",
+    "source_type": "none",
+    "expected_source_id": null,
+    "expected_abstain": true,
+    "question": "How does the CRISPR-Cas9 SpCas9 endonuclease recognize the 5'-NGG-3' PAM sequence before cleaving double-stranded DNA?"
+  },
+  {
+    "query_id": "cal_069",
+    "category": "adversarial_abstention",
+    "source_type": "none",
+    "expected_source_id": null,
+    "expected_abstain": true,
+    "question": "What was the Federal Reserve FOMC December 2024 median dot-plot federal funds rate projection for year-end 2026?"
+  },
+  {
+    "query_id": "cal_070",
+    "category": "adversarial_abstention",
+    "source_type": "none",
+    "expected_source_id": null,
+    "expected_abstain": true,
+    "question": "What autoclave curing temperature and pressure cycle does Boeing specify for the 787 Dreamliner composite fuselage barrel?"
+  },
+  {
+    "query_id": "cal_071",
+    "category": "adversarial_abstention",
+    "source_type": "none",
+    "expected_source_id": null,
+    "expected_abstain": true,
+    "question": "What HTTP header name and default timestamp tolerance does Stripe enforce for HMAC-SHA256 webhook signature verification?"
+  },
+  {
+    "query_id": "cal_072",
+    "category": "adversarial_abstention",
+    "source_type": "none",
+    "expected_source_id": null,
+    "expected_abstain": true,
+    "question": "How does PostgreSQL autovacuum_freeze_max_age prevent transaction ID wraparound once a table crosses 200 million transactions?"
+  },
+  {
+    "query_id": "cal_073",
+    "category": "adversarial_abstention",
+    "source_type": "none",
+    "expected_source_id": null,
+    "expected_abstain": true,
+    "question": "What fixed per-worker local run-queue capacity does the Rust Tokio multi-threaded work-stealing scheduler allocate?"
+  },
+  {
+    "query_id": "cal_074",
+    "category": "adversarial_abstention",
+    "source_type": "none",
+    "expected_source_id": null,
+    "expected_abstain": true,
+    "question": "How does Apollo Federation v2 resolve @shareable entity fields across multiple GraphQL subgraphs during query planning?"
+  },
+  {
+    "query_id": "cal_075",
+    "category": "adversarial_abstention",
+    "source_type": "none",
+    "expected_source_id": null,
+    "expected_abstain": true,
+    "question": "What Firecracker microVM snapshot restore p99 latency SLA does AWS Lambda SnapStart guarantee for Java 21 functions?"
+  }
+]

@@ -4,7 +4,14 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "eval:export": "node evals/exportTraces.js",
+    "eval:label": "node evals/runCalibratedGate.js label",
+    "eval:run": "node evals/runCalibratedGate.js run",
+    "eval:calibrate": "node evals/runCalibratedGate.js calibrate",
+    "eval:benchmark": "node evals/runCalibratedGate.js benchmark",
+    "eval:gate": "node evals/runCalibratedGate.js gate",
+    "eval:stress": "node evals/generateStressPool.js"
   },
   "keywords": [],
   "author": "",
