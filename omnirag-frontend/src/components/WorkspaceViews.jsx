@@ -891,14 +891,14 @@ export function AboutView() {
                   [01] INGESTION PIPELINE
                 </span>
                 <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-midnight-950 border border-midnight-700 text-gray-300">
-                  80s / Page Chunks
+                  Async SSE &middot; 80s / Page
                 </span>
               </div>
               <div className="text-xs font-semibold text-gray-100">
                 YouTube (InnerTube / yt-dlp) + PDF Vision
               </div>
               <p className="text-[11px] text-gray-400 mt-1">
-                Extracts transcripts, tables &amp; diagrams via Gemini 2.5 Flash (22k TPM safe batches).
+                InnerTube / yt-dlp + PDF Vision (&le;22k TPM batches) via background SSE jobs.
               </p>
             </button>
 
@@ -926,7 +926,7 @@ export function AboutView() {
                 video_chunks + Vector &amp; BM25 Indexes
               </div>
               <p className="text-[11px] text-gray-400 mt-1">
-                Compound unique index <code className="text-neon-300">(user_id, chunk_id)</code> isolates every account.
+                Compound unique index <code className="text-neon-300">(user_id, chunk_id)</code> isolates every account + TTL Guest Mode.
               </p>
             </button>
           </div>
@@ -982,14 +982,14 @@ export function AboutView() {
                   [04] CROSS-ENCODER &amp; COMPACTOR
                 </span>
                 <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-neon-500/10 border border-neon-500/40 text-neon-300">
-                  Score ≥ 0.50
+                  Title-Aware &middot; &ge; 0.50
                 </span>
               </div>
               <div className="text-xs font-semibold text-gray-100">
                 Relevance Judge + Spoken-Filler Stripper
               </div>
               <p className="text-[11px] text-gray-400 mt-1">
-                Rejects weak matches (&lt; 0.50) and compacts filler tokens to cut TTFT latency.
+                Scores chunks with escaped source titles, drops &lt; 0.50, and trims filler tokens.
               </p>
             </button>
           </div>
@@ -1017,11 +1017,11 @@ export function AboutView() {
                   [05] BRANCHING SYNTHESIS
                 </span>
                 <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-midnight-950 border border-midnight-700 text-gray-300">
-                  SSE JSON
+                  SSE + Voice
                 </span>
               </div>
               <div className="text-xs font-semibold text-gray-100">
-                Inline Citations vs. $0 Abstention
+                Citations, Voice Live &amp; $0 Abstention
               </div>
               <div className="grid grid-cols-2 gap-1.5 mt-2 text-[10px] font-mono">
                 <div className="px-2 py-1 rounded bg-neon-500/10 border border-neon-500/40 text-neon-300">
@@ -1050,14 +1050,14 @@ export function AboutView() {
                   [06] OBSERVABILITY &amp; CI/CD
                 </span>
                 <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-neon-500/10 border border-neon-500/40 text-neon-300">
-                  100% Gate
+                  CI + cjudge
                 </span>
               </div>
               <div className="text-xs font-semibold text-gray-100">
-                Live TTFT/Cost Sidebar + GitHub Actions
+                Telemetry, CI Gate &amp; cjudge (n=86)
               </div>
               <p className="text-[11px] text-gray-400 mt-1">
-                Logs TTFT, tokens &amp; USD cost; blocks merges if LLM-as-a-Judge evals drop below 100%.
+                Logs TTFT/tokens/cost; GitHub Actions 2-case gate + offline cjudge (Gemini &kappa;=0.677, Groq &kappa;=0.638).
               </p>
             </button>
           </div>
