@@ -552,27 +552,27 @@ const ARCHITECTURE_STAGES = [
     id: 'ingest',
     step: '01',
     shortTitle: 'Multi-Modal Ingestion',
-    badge: 'YouTube + PDF Vision',
-    files: 'src/ingestion/ytIngest.js · src/ingestion/pdfIngest.js',
+    badge: 'YouTube + PDF + Async SSE',
+    files: 'src/ingestion/ytIngest.js · src/ingestion/pdfIngest.js · src/services/ingestJobs.js',
     summary:
-      'Ingests both YouTube technical lectures and multi-page PDFs/slide decks into a unified, timestamped chunk representation.',
+      'Ingests YouTube lectures and multi-page PDFs/slide decks into timestamped chunks via a non-blocking SSE background job runner.',
     mechanics:
-      'YouTube uses a 3-tier fallback (Direct InnerTube → yt-dlp → Duration-Calibrated Gemini 2.5 Flash) sliced into 80s overlapping windows (18s overlap). PDFs use Gemini 2.5 Flash multi-modal vision to extract text, equations, tables, and diagrams page-by-page inside 22,000-token rate-safe batches.',
+      'YouTube uses a 3-tier fallback (Direct InnerTube → yt-dlp → Duration-Calibrated Gemini 2.5 Flash) sliced into 80s overlapping windows (18s overlap). PDFs use Gemini 2.5 Flash vision page-by-page inside <= 22,000-token rate-safe batches. Async jobs stream batch progress and quota-cooldown timers over SSE to a floating progress pill with chunked MongoDB writes.',
     whyItMatters:
-      'Eliminates fragile single-source scrapers and prevents Free-Tier 429 TPM rate-limit crashes on large 50+ page slide decks.',
+      'Avoids fragile single-source scrapers, stays within Free-Tier TPM limits on large slide decks, and keeps Chat/Voice usable while long sources index.',
   },
   {
     id: 'storage',
     step: '02',
     shortTitle: 'Tenant-Isolated Vector Store',
     badge: 'MongoDB Atlas · 3072-D',
-    files: 'src/config/db.js · src/contracts/schema.js',
+    files: 'src/config/db.js · src/contracts/schema.js · src/services/auth.js',
     summary:
-      'Embeds every chunk into a 3072-dimensional vector using gemini-embedding-001 and enforces strict per-user tenant isolation.',
+      'Embeds chunks into 3072-dimensional gemini-embedding-001 vectors with strict per-user tenant isolation and Guest Mode.',
     mechanics:
-      'Documents are validated against a strict contract and stored with a compound unique index on (user_id, chunk_id). Both Atlas $vectorSearch and Atlas BM25 $search indexes filter on user_id at query time.',
+      'Documents pass contract validation and use a compound unique index on (user_id, chunk_id). Both Atlas $vectorSearch and Atlas BM25 $search filter by user_id at query time. Isolated Guest Mode (guest_<id>) adds automatic TTL cleanup so reviewers can test without registering.',
     whyItMatters:
-      'Two users can independently ingest the same lecture or PDF without collisions, and Account A can never view, query, or delete Account B’s private knowledge base.',
+      'Two users can independently ingest the same lecture or PDF without collisions, and Account A cannot view, query, or delete Account B’s private knowledge base.',
   },
   {
     id: 'retrieval',
@@ -591,40 +591,40 @@ const ARCHITECTURE_STAGES = [
     id: 'gate',
     step: '04',
     shortTitle: 'Cross-Encoder Gate & Compactor',
-    badge: 'Threshold ≥ 0.50',
+    badge: 'Title-Aware · Threshold ≥ 0.50',
     files: 'src/retrieval/compactor.js',
     summary:
-      'Judges every RRF candidate on a strict [0.0, 1.0] relevance scale before generation and compresses spoken filler words.',
+      'Scores every RRF candidate with escaped source titles on a [0.0, 1.0] relevance scale before generation and trims spoken filler words.',
     mechanics:
-      'A batched Cross-Encoder LLM judge scores query-to-chunk entailment and drops anything below 0.50. Surviving chunks pass through a deterministic regex compactor that strips verbal filler ("um", "you know", "basically") while preserving technical terms.',
+      'A batched Cross-Encoder LLM judge evaluates query-to-chunk relevance using escaped title="..." metadata and drops anything below 0.50. Surviving chunks pass through a deterministic regex compactor that strips verbal filler ("um", "you know", "basically") while preserving technical terms.',
     whyItMatters:
-      'Solves RRF’s biggest weakness—RRF always returns a Rank #1 chunk even for irrelevant questions. The Cross-Encoder blocks false positives and trims input tokens to lower TTFT.',
+      'Addresses RRF’s Rank #1 false-positive flaw, reduces cross-video mix-ups when multiple sources compete, and trims input tokens to lower TTFT.',
   },
   {
     id: 'generation',
     step: '05',
-    shortTitle: 'Grounded SSE vs. $0 Abstention',
-    badge: 'Branching Output Gate',
-    files: 'src/generation/generator.js · src/server.js',
+    shortTitle: 'Grounded SSE, Abstention & Voice',
+    badge: 'SSE + Voice Live',
+    files: 'src/generation/generator.js · src/services/geminiRetry.js · voice-service/',
     summary:
-      'Routes queries down one of two deterministic paths: zero-cost abstention when 0 chunks survive, or strict schema-enforced JSON streaming.',
+      'Routes queries to $0.00 abstention (0 chunks), strict SSE JSON synthesis, or the real-time Gemini Live voice sidecar.',
     mechanics:
-      'If 0 chunks pass the Cross-Encoder, the pipeline short-circuits immediately with is_abstained: true ($0.00 generation cost). Otherwise, Gemini streams structured JSON over Server-Sent Events (SSE) requiring inline <chunk id="..."> citations mapped to exact timestamps or pages.',
+      'When 0 chunks survive, generation short-circuits with is_abstained: true ($0.00 cost). Otherwise, Gemini streams schema-enforced JSON over SSE with 503 fallback, canonicalizes self-closing <chunk id="..."/> tags, and allows 1 SSE-safe citation-mismatch repair retry. Voice Live (gemini-3.8-live) connects via /ws/voice proxy with AudioWorklets and barge-in tracking.',
     whyItMatters:
-      'Guarantees zero-hallucination behavior on out-of-scope questions and gives users clickable proof for every factual claim.',
+      'Blocks unsupported claims on out-of-scope queries, recovers transient tag and 503 errors cleanly, and pairs clickable citations with live voice interaction.',
   },
   {
     id: 'evals',
     step: '06',
-    shortTitle: 'Telemetry & CI/CD Eval Gate',
-    badge: '100% Pass Threshold',
-    files: 'src/middleware/telemetry.js · evals/runEvals.js · .github/workflows/',
+    shortTitle: 'Telemetry & Calibrated Eval Gate',
+    badge: 'CI Gate + cjudge n=86',
+    files: 'src/middleware/telemetry.js · evals/runEvals.js · evals/runCalibratedGate.js',
     summary:
-      'Persists per-request latency, token savings, and USD cost to MongoDB while gating every Git push with an automated LLM-as-a-Judge suite.',
+      'Logs per-request latency, tokens, and USD cost while pairing a GitHub Actions 2-case gate with an offline calibrated-judge benchmark.',
     mechanics:
-      'Every stream logs TTFT, total latency, prompt/completion tokens, compaction savings, and USD cost per user. On every push/PR to main, GitHub Actions runs evals/runEvals.js against golden factual and adversarial abstention test cases.',
+      'Every stream logs TTFT, total latency, tokens, compaction savings, and USD cost per user. GitHub Actions (.github/workflows/eval-gate.yml) runs evals/runEvals.js on push/PR to main. Offline calibrated-judge (n_cal = 86: 56 prod + 30 stress) validated gemini-3.1-flash-lite (κ = 0.677, CI gate) and groq qwen/qwen3.8-27b (κ = 0.638, 95.3% quote grounded, 2/2 prod failures caught).',
     whyItMatters:
-      'Prevents prompt or retrieval regressions from ever reaching production and makes system cost/latency observable in real time.',
+      'Surfaces distribution shift and weak local judges (qwen2.5:14b/3b failed κ < 0.60) that raw accuracy hides, keeping quality and cost observable.',
   },
 ];
 
